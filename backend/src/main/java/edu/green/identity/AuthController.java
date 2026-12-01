@@ -16,5 +16,5 @@ public class AuthController {
     @GetMapping("/api/me")
     ApiResponse<CurrentUser> me(@AuthenticationPrincipal DomainPrincipal principal) { return ApiResponse.ok(CurrentUser.from(principal)); }
     @GetMapping("/api/health")
-    ApiResponse<Map<String,String>> health() { return ApiResponse.ok(Map.of("status","UP","iteration","Sprint 2")); }
+    ApiResponse<Map<String,String>> health() { return ApiResponse.ok(Map.of("status","UP","iteration","Sprint 3")); }
 }
