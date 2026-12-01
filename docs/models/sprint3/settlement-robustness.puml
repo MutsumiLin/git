@@ -1,0 +1,32 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #22654D
+skinparam defaultFontSize 14
+left to right direction
+actor 运营
+actor 商户
+rectangle 清算页面 <<boundary>> as Page
+rectangle 清算接口 <<boundary>> as API
+rectangle SettlementService <<control>> as Service
+rectangle MerchantPointService <<control>> as Ledger
+rectangle AuditService <<control>> as Audit
+database 已核销订单 as Order
+database 清算批次与明细 as Batch
+database 商户账户与流水 as Account
+运营 --> Page : 建批/检查/确认
+商户 --> Page : 只查看本店
+Page --> API : 会话与CSRF
+API --> Service : 角色与范围检查
+Service --> Order : 锁定合格订单
+Service --> Batch : 草稿与确认
+Service --> Ledger : 同步SettlementConfirmed
+Ledger --> Batch : 核对已确认批次
+Ledger --> Account : 唯一流水与余额
+Service --> Audit : 同事务审计
+note bottom of Service
+ 商户身份取自会话；确认只允许运营。
+ 同步事件加入同一个数据库事务。
+end note
+@enduml

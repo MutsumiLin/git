@@ -6,6 +6,14 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 class AuthFlowTest extends TestSupport {
+    @Test void everyRoleCanRestoreOwnSessionWithoutOpeningCitizenData() throws Exception {
+        for(String username:new String[]{"citizen","operator","merchant"}) {
+            var session=login(username);
+            mvc.perform(get("/api/me").session(session.http())).andExpect(status().isOk())
+                    .andExpect(jsonPath("$.data.username").value(username));
+            if(!username.equals("citizen"))mvc.perform(get("/api/me/statistics").session(session.http())).andExpect(status().isForbidden());
+        }
+    }
     @Test void unauthenticatedAccessIs401() throws Exception {
         mvc.perform(get("/api/me")).andExpect(status().isUnauthorized()).andExpect(jsonPath("$.code").value("UNAUTHENTICATED"));
     }
