@@ -1,0 +1,10 @@
+docs/members/C-files.txt
+docs/members/C.md
+docs/prototype/README.md
+docs/prototype/admin-workspace.png
+docs/prototype/merchant-workspace.png
+frontend/src/api/workspace.js
+frontend/src/components/AppShell.vue
+frontend/src/components/GreenIcon.vue
+frontend/src/components/IterationScope.vue
+frontend/src/views/WorkspaceView.vue

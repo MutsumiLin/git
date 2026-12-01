@@ -1,16 +1,13 @@
-# Local environment files
+**/target/
+**/node_modules/
+**/dist/
+**/.data/
+**/.mvn-local/
 .env
-.env.*
-!.env.example
-
-# Dependencies and caches
-node_modules/
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-
-# Operating system files
+.env.local
+*.log
+.idea/
+.vscode/
 .DS_Store
 Thumbs.db
-Desktop.ini
+verification-local/
