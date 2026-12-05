@@ -8,6 +8,7 @@ const roleName = computed(() => ({ USER: '市民用户', ADMIN: '运营管理员
 const navigation = computed(() => props.user.role === 'USER' ? [
   { path: '/', title: '出行概览', icon: 'home' },
   { path: '/trips', title: '我的行程', icon: 'route' },
+  { path: '/statistics', title: '出行统计', icon: 'route' },
   { path: '/wallet', title: '积分账户', icon: 'coins' },
   { path: '/catalog', title: '积分商城', icon: 'shop' },
   { path: '/orders', title: '我的兑换', icon: 'coins' },
@@ -21,7 +22,7 @@ const navigation = computed(() => props.user.role === 'USER' ? [
       <span class="nav-caption">{{ roleName }}空间</span>
       <nav aria-label="主导航"><RouterLink v-for="item in navigation" :key="item.path" :to="item.path" :exact-active-class="'active'"><GreenIcon :name="item.icon" />{{ item.title }}</RouterLink></nav>
       <div class="sidebar-note"><GreenIcon name="leaf" /><strong>记录今天的绿色选择</strong><p>公交、地铁、骑行<br>让每一段出行都可回顾</p></div>
-      <div class="sidebar-footer"><span class="dot"></span> 第二轮迭代 · 教学模拟</div>
+      <div class="sidebar-footer"><span class="dot"></span> 第三轮迭代 · 教学模拟</div>
     </aside>
     <div class="main-column">
       <header class="topbar"><div class="breadcrumb">城市绿色出行 <span>/</span> {{ roleName }}平台</div><div class="account-menu"><span class="avatar">{{ user.username[0].toUpperCase() }}</span><div><strong>{{ user.username }}</strong><small>{{ roleName }}</small></div><button class="icon-button" title="退出登录" aria-label="退出登录" @click="$emit('logout')"><GreenIcon name="logout" /></button></div></header>
