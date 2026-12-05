@@ -1,1 +1,1 @@
-<template><p class="notice">第二轮已开放积分兑换、商品维护与核销初版。积分清算和统计将在第三轮提供。</p></template>
+<template><p class="notice">第三轮已开放统计、核销确认与商户积分清算。减排量与积分均为教学模拟；第四轮继续完善部署与最终验收。</p></template>
