@@ -1,0 +1,13 @@
+<script setup>
+import {computed,onMounted,ref} from 'vue'
+import {workspaceApi as api} from '../api/workspace.js'
+const props=defineProps({role:{type:String,required:true}}),admin=computed(()=>props.role==='ADMIN')
+const data=ref(null),ledger=ref(null),page=ref(0),error=ref(''),busy=ref(false)
+const cards=computed(()=>!data.value?[]:admin.value?[
+ ['市民账户',data.value.users],['累计绿色行程',data.value.tripCount],['模拟减排 kgCO₂e',Number(data.value.savedCarbonKg).toFixed(3)],['兑换订单',data.value.orders],['待核销订单',data.value.pendingOrders],['已核销订单',data.value.redeemedOrders],['已取消订单',data.value.cancelledOrders],['未建批积分',data.value.pendingSettlementPoints],['待确认清算积分',data.value.draftSettlementPoints],['商户已入账积分',data.value.settledPoints]
+]:[['本店订单',data.value.orders],['待核销订单',data.value.pendingOrders],['已核销订单',data.value.redeemedOrders],['已取消订单',data.value.cancelledOrders],['未建批积分',data.value.unbatchedPoints],['商户积分余额',data.value.account.balance]])
+async function load(){busy.value=true;error.value='';try{data.value=await api.statistics(props.role);if(!admin.value)ledger.value=await api.merchantLedger(page.value)}catch(e){error.value=e.message}finally{busy.value=false}}
+async function turn(delta){page.value+=delta;await load()}
+onMounted(load)
+</script>
+<template><section><div class="s3-card-heading"><h2>{{admin?'平台统计':'本店统计与对账'}}</h2><button class="button secondary" :disabled="busy" @click="load">刷新报表</button></div><p v-if="error" class="notice error" role="alert">{{error}}</p><p v-if="busy&&!data" role="status">正在读取统计…</p><div class="s3-metrics"><article v-for="c in cards" :key="c[0]" class="card"><span>{{c[0]}}</span><h2>{{c[1]}}</h2></article></div><p class="muted small">统计基于当前数据库；清算按 UTC 截止日期归集，不包含未核销订单。</p><template v-if="data&&!admin"><p :class="['notice',data.account.consistent?'success':'error']" role="status">{{data.account.consistent?'商户账户、流水、已确认批次核对一致':'商户积分对账异常，请联系运营核查'}} · 流水净额 {{data.account.ledgerBalance}} 分 · 已确认批次 {{data.account.confirmedBatchPoints}} 分</p><section class="card"><h2>商户积分账本</h2><div v-if="ledger" class="table-wrap"><table><thead><tr><th>清算批次</th><th>入账积分</th><th>入账后余额</th><th>入账时间</th></tr></thead><tbody><tr v-for="r in ledger.items" :key="r.batchId"><td>#{{r.batchId}}</td><td>+{{r.delta}}</td><td>{{r.balanceAfter}}</td><td>{{new Date(r.createdAt).toLocaleString()}}</td></tr><tr v-if="!ledger.items.length"><td colspan="4">暂无清算入账记录。</td></tr></tbody></table></div><div v-if="ledger" class="s3-pager"><button class="button secondary" :disabled="busy||page===0" @click="turn(-1)">上一页</button><span>第 {{page+1}} 页 · 共 {{ledger.total}} 条</span><button class="button secondary" :disabled="busy||(page+1)*10>=ledger.total" @click="turn(1)">下一页</button></div></section></template></section></template>
