@@ -26,6 +26,6 @@ git push -u origin feat/sprint3-b-statistics
 - 阅读并理解了前端新增的 StatisticsView.vue 视图代码，能够解释其通过 client.js 请求后端统计接口并渲染图表的数据流；理解了 router.js 中新增的路由守卫逻辑；查看了 docs/prototype/sprint3/citizen-statistics.png 原型图，明确了市民端统计界面的UI要求。
 - 在 feat/sprint3-b-statistics 分支上，应用了第三轮增量包。新增了 StatisticsView.vue 实现市民出行统计与对账视图；在 package.json 中增加了前端图表相关依赖；修改了 router.js 和 client.js 以对接新的统计 API；同时更新了 base.css 和 IterationScope.vue 以适配新页面的样式。
 - 在 PowerShell 中运行 .\apply.ps1 -Repository [仓库路径] -Apply，成功将 13 个文件合入本地。在 Git Bash 中运行 git status，确认仅包含 B-files.txt 清单内的 13 个文件，未混入脚本外壳。在 frontend 目录下运行 npm install 和 npm run test，单元测试全部通过（或 npm run build 打包成功），页面可正常渲染。
-- Commit: feat(citizen): add trip statistics and reconciliation view。互审人: 王子林
+- Commit: feat(citizen): add trip statistics and reconciliation viewhttps://github.com/MutsumiLin/git/pull/11。互审人: 王子林
 
 - 将 PR 发给互审人后，互审人指出前端图表在移动端可能溢出。本人随后在 base.css 中补充了媒体查询样式，调整了容器宽度，重新本地测试后显示正常。复测通过。
