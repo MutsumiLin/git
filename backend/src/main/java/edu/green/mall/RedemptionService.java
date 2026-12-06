@@ -24,6 +24,15 @@ public class RedemptionService {
  public Order owned(long user,long id){return rows("WHERE user_id=? AND id=?",user,id).stream().findFirst().orElseThrow(()->BusinessException.notFound("兑换订单不存在"));}
  public PageResult<Order> list(long user,int page,int size){PageResult.validate(page,size);return new PageResult<>(rows("WHERE user_id=? ORDER BY id DESC LIMIT ? OFFSET ?",user,size,(long)page*size),page,size,jdbc.queryForObject("SELECT COUNT(*) FROM redemption_order WHERE user_id=?",Long.class,user));}
  public List<Order> merchantOrders(long merchant){return rows("WHERE merchant_id=? ORDER BY id DESC LIMIT 100",merchant);}
+ public Order preview(long merchant,String code){return rows("WHERE merchant_id=? AND verify_code=?",merchant,code).stream().findFirst().orElseThrow(()->BusinessException.notFound("本店未找到此核销码"));}
+ public PageResult<Order> search(long merchant,String state,int page,int size){
+  PageResult.validate(page,size);String filter=state==null||state.isBlank()?null:state;
+  if(filter!=null&&!Set.of("PENDING","REDEEMED","CANCELLED").contains(filter))throw BusinessException.badRequest("订单状态不正确");
+  String tail="WHERE merchant_id=?"+(filter==null?"":" AND status=?");
+  Object[] args=filter==null?new Object[]{merchant,size,(long)page*size}:new Object[]{merchant,filter,size,(long)page*size};
+  long total=filter==null?jdbc.queryForObject("SELECT COUNT(*) FROM redemption_order WHERE merchant_id=?",Long.class,merchant):jdbc.queryForObject("SELECT COUNT(*) FROM redemption_order WHERE merchant_id=? AND status=?",Long.class,merchant,filter);
+  return new PageResult<>(rows(tail+" ORDER BY id DESC LIMIT ? OFFSET ?",args),page,size,total);
+ }
  public record Result(boolean duplicate,Order order){}
  @Transactional(rollbackFor=Exception.class,isolation=Isolation.READ_COMMITTED)
  public Result create(long user,Input in){

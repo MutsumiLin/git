@@ -42,4 +42,3 @@ jobs:
 
       - name: Verify member file lists
         run: node tests/verify-sprint3.mjs
-      

@@ -1,0 +1,21 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #22654D
+skinparam defaultFontSize 14
+state "草稿 DRAFT" as Draft
+state "已入账 CONFIRMED" as Confirmed
+[*] --> Draft : 归集已核销订单\n同事务保存明细
+Draft --> Confirmed : 合计一致且同步监听/审计成功
+Draft --> Draft : 确认失败则事务回滚
+Confirmed --> Confirmed : 重复确认返回原批次\n不再入账
+note right of Draft
+ 已归集订单被唯一约束占用。
+ 本轮不开放删除或改明细。
+end note
+note right of Confirmed
+ 不开放撤销、提现或现金支付。
+ 一个批次恰好一条商户积分流水。
+end note
+@enduml

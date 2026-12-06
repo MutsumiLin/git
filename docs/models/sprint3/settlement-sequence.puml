@@ -1,0 +1,43 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #22654D
+skinparam defaultFontSize 14
+actor 运营
+boundary 清算页面 as UI
+control SettlementController as C
+control SettlementService as S
+control MerchantPointService as P
+database MySQL as DB
+运营 -> UI : 检查草稿明细并确认
+UI -> C : POST /api/admin/settlements/{id}/confirm\n会话+CSRF
+C -> S : confirm(actor,id)
+activate S
+S -> DB : BEGIN; 锁商户→锁批次
+S -> DB : 读取批次与明细合计
+alt 已确认
+ S --> C : 返回同一批次，不重复发事件
+else 合计不一致
+ S -> DB : ROLLBACK
+ S --> C : 409
+else 有效草稿
+ S -> DB : 更新CONFIRMED
+ S -> P : 同步SettlementConfirmed(merchant,batch,points)
+ activate P
+ P -> DB : 校验批次；锁账户；检查batch_id唯一流水
+ P -> DB : 增加余额；插入商户流水
+ P --> S : 返回
+ deactivate P
+ alt 后续步骤成功
+  S -> DB : 审计；COMMIT
+  S --> C : 确认后的批次
+ else 任何监听或审计失败
+  S -> DB : ROLLBACK 状态/余额/流水/审计
+  S --> C : 500；可用原请求重试
+ end
+end
+deactivate S
+C --> UI : JSON结果
+UI --> 运营 : 显示结果并刷新列表
+@enduml

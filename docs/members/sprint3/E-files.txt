@@ -1,0 +1,16 @@
+backend/src/main/java/edu/green/mall/RedemptionController.java
+backend/src/main/java/edu/green/mall/RedemptionService.java
+backend/src/main/java/edu/green/mall/SettlementConfirmed.java
+backend/src/main/java/edu/green/mall/SettlementController.java
+backend/src/main/java/edu/green/mall/SettlementService.java
+backend/src/main/resources/db/migration/V6__settlement_batches.sql
+docs/design/SPRINT3_SETTLEMENT.md
+docs/members/sprint3/E-PR.md
+docs/members/sprint3/E-files.txt
+docs/members/sprint3/E.md
+docs/models/sprint3/images/settlement-activity.png
+docs/models/sprint3/images/settlement-sequence.png
+docs/models/sprint3/images/settlement-state.png
+docs/models/sprint3/settlement-activity.puml
+docs/models/sprint3/settlement-sequence.puml
+docs/models/sprint3/settlement-state.puml

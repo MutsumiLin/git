@@ -43,6 +43,7 @@ export async function request(path, { method = 'GET', body, form, retry = true }
 }
 
 export const api = {
+  statistics: () => request('/api/me/statistics'),
   me: () => request('/api/me'),
   login: (username, password) => request('/api/auth/login', { method: 'POST', form: { username, password } }),
   logout: () => request('/api/auth/logout', { method: 'POST' }),
