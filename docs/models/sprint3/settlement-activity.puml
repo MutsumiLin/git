@@ -1,0 +1,47 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #22654D
+skinparam defaultFontSize 14
+start
+:校验角色、CSRF、商户和UTC截止日期;
+if (截止日在未来?) then (是)
+ :返回400;
+ stop
+endif
+:BEGIN; 锁有效商户;
+if (同商户同编号已存在?) then (是)
+ if (截止日相同?) then (是)
+  :返回原批次;不重复创建;
+ else (否)
+  :返回409;
+ endif
+ stop
+endif
+:锁定截止日内REDEEMED且未归集订单\n按id取最多500笔;
+if (没有符合的订单?) then (是)
+ :返回409;不建空批次;
+ stop
+endif
+:保存DRAFT批次、唯一订单明细、审计;
+:COMMIT;
+:运营查看明细并二次确认;
+:BEGIN; 锁商户→锁批次;
+if (已CONFIRMED?) then (是)
+ :返回原批次;
+ stop
+endif
+if (笔数和积分合计一致?) then (否)
+ :ROLLBACK;返回409;
+ stop
+endif
+:更新CONFIRMED并同步发布事件;
+:监听器写商户余额与唯一流水;
+if (全部业务步骤成功?) then (是)
+ :写审计;COMMIT;
+else (否)
+ :ROLLBACK批次、余额、流水、审计;
+endif
+stop
+@enduml
