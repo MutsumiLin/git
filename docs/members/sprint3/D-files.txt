@@ -1,0 +1,10 @@
+backend/src/main/java/edu/green/points/MerchantPointService.java
+backend/src/main/java/edu/green/points/StatisticsController.java
+backend/src/main/java/edu/green/points/StatisticsService.java
+backend/src/main/resources/db/migration/V7__merchant_point_ledger.sql
+docs/design/SPRINT3_LEDGER.md
+docs/members/sprint3/D-PR.md
+docs/members/sprint3/D-files.txt
+docs/members/sprint3/D.md
+docs/models/sprint3/images/merchant-ledger.png
+docs/models/sprint3/merchant-ledger.puml
