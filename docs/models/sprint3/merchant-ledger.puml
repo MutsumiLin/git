@@ -1,0 +1,49 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #22654D
+skinparam defaultFontSize 14
+hide circle
+class Merchant {
++id: long
+}
+class SettlementBatch {
++id: long
++merchantId: long
++status: DRAFT/CONFIRMED
++totalPoints: long
++orderCount: int
+}
+class SettlementItem {
++batchId: long
++orderId: long <<unique>>
++points: long
+}
+class RedemptionOrder {
++id: long
++status: PENDING/REDEEMED/CANCELLED
++totalPoints: long
+}
+class MerchantPointAccount {
++merchantId: long <<PK>>
++balance: long
+}
+class MerchantPointLedger {
++batchId: long <<PK>>
++merchantId: long
++delta: long
++balanceAfter: long
+}
+Merchant "1" -- "0..*" SettlementBatch
+SettlementBatch "1" *-- "1..500" SettlementItem
+SettlementItem "0..1" -- "1" RedemptionOrder
+Merchant "1" -- "0..1" MerchantPointAccount
+Merchant "1" -- "0..*" MerchantPointLedger
+SettlementBatch "1" -- "0..1" MerchantPointLedger
+note bottom of MerchantPointAccount
+ 对账：balance = SUM(ledger.delta)
+ ＝ SUM(confirmed batch.totalPoints)
+ 统计在同一只读快照事务中完成。
+end note
+@enduml
