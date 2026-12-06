@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-01",
+  "executor": "Codex",
+  "environment": {
+    "java": "21.0.12",
+    "mysql": "8.4.11",
+    "node": "v24.15.0",
+    "browser": "Chrome headless; desktop1440 and mobile390"
+  },
+  "baseline": {
+    "repository": "https://github.com/MutsumiLin/git",
+    "branch": "integration/sprint2-ready",
+    "commit": "e4f943fe8dbe88de0049db287ce6248b093b9f88",
+    "tree": "c6466b87e37b82b7333a7b9089c7caa5ff9f26a4",
+    "parents": [
+      "fce8141a158567044cd7e4b0860f9154ed969626",
+      "b6085f9ccf9338a9ebe848944b30326f79d4c689",
+      "18cbce5c8700d229d0dde8f09e35ab9736158d0f",
+      "5a724441455556fb204fb086097c8bdc26873cea",
+      "b3bed5d3440edc1fbea1ed6519df714e11ee3d7e",
+      "b8a3b5bc9b75fa1aeca9b779132908a37c113f04",
+      "8376e92a30a6f3e1e64879874d427ae4905f93fc",
+      "769cabbf0cb340084266ff3f464df82912e9c6b0",
+      "ebc0be68831cfc95d4062cb0ece2b53be95872d2"
+    ],
+    "author": "Codex Integration",
+    "note": "Generated local integration commit; original team authors and commits retained; no remote mutation."
+  },
+  "checks": {
+    "mysql": {
+      "tests": 92,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "result": "PASS"
+    },
+    "h2": {
+      "tests": 92,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "result": "PASS"
+    },
+    "frontend": {
+      "tests": 9,
+      "failures": 0,
+      "build": "PASS"
+    },
+    "browser": {
+      "tests": 8,
+      "result": "PASS",
+      "cases": [
+        {
+          "name": "市民页面记录行程并显示真实统计",
+          "result": "PASS"
+        },
+        {
+          "name": "市民兑换后取得真实核销码",
+          "result": "PASS"
+        },
+        {
+          "name": "商户先预览后确认核销，重复核销可安全重试",
+          "result": "PASS"
+        },
+        {
+          "name": "清算响应丢失并刷新后复用原编号，不重复建批",
+          "result": "PASS"
+        },
+        {
+          "name": "运营核对明细后确认入账，商户对账与审计显示一致",
+          "result": "PASS"
+        },
+        {
+          "name": "其他商户隔离及市民路由边界",
+          "result": "PASS"
+        },
+        {
+          "name": "390 像素市民和商户统计页面无横向溢出",
+          "result": "PASS"
+        },
+        {
+          "name": "界面无未处理 JavaScript 错误",
+          "result": "PASS"
+        }
+      ]
+    },
+    "http": {
+      "tests": 6,
+      "result": "PASS",
+      "cases": [
+        {
+          "name": "行程上报更新市民统计并保持个人账本一致",
+          "result": "PASS"
+        },
+        {
+          "name": "预览核销状态且其他商户不能读取",
+          "result": "PASS"
+        },
+        {
+          "name": "生成草稿归集已核销订单，重试返回同一批次",
+          "result": "PASS"
+        },
+        {
+          "name": "确认清算只入账一次且对账一致",
+          "result": "PASS"
+        },
+        {
+          "name": "角色和商户隔离，已归集订单不可重复建批",
+          "result": "PASS"
+        },
+        {
+          "name": "平台统计与审计能够追踪清算",
+          "result": "PASS"
+        }
+      ]
+    },
+    "restart": {
+      "tests": 2,
+      "result": "PASS",
+      "cases": [
+        {
+          "name": "服务重启保留批次、商户账本、市民余额和库存",
+          "result": "PASS"
+        },
+        {
+          "name": "重启后重新建批和确认仍不重复入账",
+          "result": "PASS"
+        }
+      ]
+    },
+    "upgrade": {
+      "tests": 3,
+      "result": "PASS",
+      "cases": [
+        {
+          "name": "V5 升级 V7 保留市民余额、商品库存和已核销订单",
+          "result": "PASS"
+        },
+        {
+          "name": "升级后原兑换编号继续幂等",
+          "result": "PASS"
+        },
+        {
+          "name": "第二轮历史已核销订单可进入第三轮清算",
+          "result": "PASS"
+        }
+      ]
+    },
+    "uml": {
+      "diagrams": 6,
+      "render": "PASS",
+      "visual_inspection": "merchant-ledger and settlement-sequence reviewed; six diagrams rendered without errors"
+    }
+  },
+  "note": "Automatic tool validation; not fabricated member test records. Local logs are in sibling green-travel-sprint3-tooling; human verification and PRs remain for members."
+}
