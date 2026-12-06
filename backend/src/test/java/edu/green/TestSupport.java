@@ -36,6 +36,10 @@ public abstract class TestSupport {
                 if(database==null || !database.endsWith("_test"))throw new IllegalStateException("MySQL 自动化测试必须使用名称以 _test 结尾的独立测试库");
             }
         }
+        jdbc.update("DELETE FROM merchant_point_ledger");
+        jdbc.update("DELETE FROM merchant_point_account");
+        jdbc.update("DELETE FROM settlement_item");
+        jdbc.update("DELETE FROM settlement_batch");
         jdbc.update("DELETE FROM redemption_order");
         jdbc.update("DELETE FROM audit_log");
         jdbc.update("DELETE FROM product WHERE sku LIKE 'TEST-%'");

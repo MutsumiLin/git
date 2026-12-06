@@ -38,7 +38,7 @@ async function main(){
  await check('商户重复核销不再次扣分且已核销不能取消',async()=>{for(let i=0;i<2;i++)await merchant.request('/api/merchant/redemptions/verify',{method:'POST',body:{verifyCode:order.verifyCode}});await user.request(`/api/me/redemptions/${order.id}/cancel`,{method:'POST',status:409});assert.equal((await user.request('/api/me/points')).balance,before+2000-product.pointsPrice)})
  await check('账本包含消费和退款',async()=>{const ledger=(await user.request('/api/me/point-ledger?size=100')).items;assert.ok(ledger.some(l=>l.bizType==='REDEMPTION_DEBIT'&&l.bizId===order.id));assert.ok(ledger.some(l=>l.bizType==='REDEMPTION_REFUND'))})
  await check('运营新规则发布后历史奖励保持',async()=>{const old=(await user.request('/api/me/trips')).items[0];await admin.request('/api/admin/carbon-rules',{method:'POST',body:{versionName:'smoke-'+Date.now(),carFactor:'0.2',busFactor:'0.07',metroFactor:'0.05',bikeFactor:'0',pointsPerKg:100}});assert.equal((await user.request(`/api/me/trips/${old.id}`)).earnedPoints,old.earnedPoints)})
- await check('未交付的清算接口不返回成功',async()=>{await admin.request('/api/admin/settlements',{status:404})})
+ await check('第三轮兼容：清算列表可访问',async()=>{assert.ok(Array.isArray((await admin.request('/api/admin/settlements')).items))})
  return {results,payload:second,orderId:order.id,productId:product.id,balance:(await user.request('/api/me/points')).balance,stock:(await user.request(`/api/products/${product.id}`)).stock}
 }
 try{const result=await main();if(opt('--output')){await mkdir(dirname(opt('--output')),{recursive:true});await writeFile(opt('--output'),JSON.stringify(result,null,2)+'\n')}console.log(`${results.length} 项第二轮HTTP验证通过`)}catch(e){console.error('FAIL '+e.message);process.exitCode=1}
