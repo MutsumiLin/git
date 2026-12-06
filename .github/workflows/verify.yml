@@ -1,4 +1,4 @@
-name: Sprint 2 verification
+name: Sprint 3 verification
 on: [push, pull_request]
 jobs:
   verify:
@@ -39,3 +39,6 @@ jobs:
           npm ci
           npm test
           npm run build
+
+      - name: Verify member file lists
+        run: node tests/verify-sprint3.mjs
