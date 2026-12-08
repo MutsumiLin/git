@@ -1,0 +1,8 @@
+backend/src/main/java/edu/green/mall/RedemptionController.java
+backend/src/main/java/edu/green/mall/RedemptionService.java
+docs/design/FINAL_FULFILLMENT.md
+docs/members/sprint4/E-PR.md
+docs/members/sprint4/E-files.txt
+docs/members/sprint4/E.md
+docs/models/sprint4/images/verification-paths.png
+docs/models/sprint4/verification-paths.puml
