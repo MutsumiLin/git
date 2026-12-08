@@ -1,0 +1,28 @@
+@startuml
+title 最终包与同步事件依赖
+skinparam defaultFontName Microsoft YaHei
+package "Vue应用" as web
+package "identity\n会话与角色" as identity
+package "trip\n行程、碳规则" as trip
+package "points\n账户、统计、全局对账" as points
+package "mall\n商品、兑换、清算" as mall
+package "common\n响应、审计、页面路由" as common
+package "JDBC / Flyway" as persistence
+web --> identity : 登录和身份
+web --> trip : 上报
+web --> mall : 兑换与清算
+web --> points : 余额与查询
+trip --> points : TripAccepted同步事件
+mall --> points : RedemptionChanged / SettlementConfirmed
+trip --> common
+mall --> common
+points --> common
+identity --> persistence
+trip --> persistence
+mall --> persistence
+points --> persistence
+note bottom of points
+ 所有入账事件在业务事务中同步处理。
+ 事件异常使原业务一并回滚。
+end note
+@enduml

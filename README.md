@@ -1,26 +1,27 @@
-# 青行积分系统 · 第三轮迭代
+# 青行积分系统 1.0.0 最终版
 
-碳中和主题的城市绿色出行积分系统。四轮迭代中的第三轮，在第二轮积分兑换、商品维护与核销基础上增加商户模拟积分清算、统计、对账和操作审计。第四轮再完成最终部署、验收和材料完善。
+碳中和主题的城市绿色出行积分系统。Vue3、Spring Boot3、Spring JDBC、Flyway、Java21、MySQL8.4；四轮迭代完成教学模拟软件。第四轮新增全局对账、本店订单搜索、券码规范化、当前页CSV导出和使用指南，并把前端打入可执行jar。前端和后端可在同一端口运行。
 
-技术：Vue 3、Spring Boot 3.5、Java 21、Spring JDBC、Flyway、MySQL 8.4。沿用已有依赖，不引入消息中间件。积分事件同步参与数据库事务；减排量与商户清算均为教学模拟，不涉及现金结算。
+## 先做什么
 
-## 开始使用
+1. 协作提交：先读 [第四轮先读](第四轮先读.md) 和 [六人网页提交方法](docs/team/SPRINT4_GITHUB.md)。第三轮A—F现已全部合入main，已按提交35a00d9核对；直接从最新main开始第四轮，不再补交第三轮文件。
+2. 直接演示：使用交付中的“第四轮_可运行最终版.zip”，先安装Java21，解压后运行“启动演示.cmd”，访问 http://127.0.0.1:8080 。该快捷演示使用本地持久化H2；正式课程MySQL验证另见测试记录。
+3. 从源码构建：Node22.18+或24、Java21，在项目根目录 PowerShell 执行 `powershell -NoProfile -ExecutionPolicy Bypass -File deploy/build-final.ps1`；然后运行 `powershell -NoProfile -ExecutionPolicy Bypass -File deploy/run-demo.ps1`。首次构建需要联网下载依赖。
+4. 使用MySQL运行：见 [最终部署手册](deploy/FINAL_RUNBOOK.md)，保留数据升级时不要删除数据库或修改V1—V7迁移。
 
-1. [第三轮启动与演示](deploy/SPRINT3_RUNBOOK.md)：后端、前端、数据库升级、演示账号及常见错误。
-2. [六人固定分工](docs/team/SPRINT3_ROLES.md)：谁负责哪些业务，谁提交哪些文件。
-3. [正确提交到 GitHub](docs/team/SPRINT3_GITHUB.md)：先集成第二轮，再依次提交六个第三轮分支。
-4. [需求与验收](docs/requirements/SPRINT3.md)、[接口](docs/design/SPRINT3_API.md)、[真实验证记录](docs/testing/SPRINT3_VERIFICATION.md)。
+演示账号 citizen / citizen2，运营 operator，商户 merchant / merchant2；显式启用演示数据时初始密码 GreenDemo!2026。历史账号不会在重启时重置密码。演示包不包含Java、Node或MySQL安装器。
 
-目录根应直接包含 backend、frontend、docs、deploy、tests 和隐藏配置文件。六个增量包必须应用到完整第二轮基线；完整源码包供整体运行和对照。不要把某个人的增量包当成独立软件，也不要用一次上传完整源码的方式替代六人实际协作。
+## 完整业务
 
-## 快速启动
+市民上报公交、地铁、骑行 → 按当时规则计算模拟减排与奖励 → 积分商城兑换扣分和减库存 → 待核销可取消退款 → 商户查询确认核销 → 运营按商户及UTC截止日生成清算批次 → 确认后商户积分入账 → 市民、商户、平台统计与全局对账 → 操作审计。
 
-JDK 21、Node 24（至少 22.18）、MySQL 8.4。数据库连接通过 DB_URL、DB_USER、DB_PASSWORD 设置。首次本地体验启用 SEED_DEMO=true，然后在 backend 执行 `.\mvnw.cmd spring-boot:run`，在另一个 frontend 终端执行 `npm ci`、`npm run dev`，打开 http://127.0.0.1:5173。
+核心边界：账号角色与商户隔离；请求编号幂等；并发防超扣超卖；价格快照；同事务事件入账和失败回滚；批次订单唯一归集；历史规则不重算。全局对账报告异常，不修改历史账本。CSV只导出当前页，无后台全量导出。
 
-默认体验账号 citizen（市民）、operator（运营）、merchant（青禾低碳生活馆），首次演示密码 GreenDemo!2026。已有数据库密码不被初始化器重置。新增 V6、V7 迁移，V1—V5 保持原校验和，不删库升级。
+## 文档与分工
 
-## 验证
+- [最终需求与课程对应](docs/requirements/FINAL_TRACEABILITY.md)、[最终接口](docs/design/FINAL_API.md)、[模型](docs/models/sprint4/README.md)。
+- [用户手册](docs/USER_MANUAL.md)、[验收脚本](docs/testing/FINAL_ACCEPTANCE.md)、[真实验证](docs/testing/SPRINT4_VERIFICATION.md)。
+- A工程权限，B市民前端，C后台前端，D积分后端，E商品订单清算后端，F测试部署。个人增量清单在 docs/members/sprint4/，历史成员记录保留。
+- [AI使用记录](docs/AI_USAGE_SPRINT4.md)说明自动化生成和检查范围；成员须自己阅读、验证、修改、填写个人记录与课程报告，不能把自动记录当作自己的测试经历。
 
-后端：`backend` 中 `.\mvnw.cmd test`（H2 快速回归），MySQL 正式验证按部署说明设置 TEST_DB_* 后执行同一命令。前端：`frontend` 中 `npm test`、`npm run build`。仓库根：`node tests/verify-sprint3.mjs`。隔离演示服务：`node tests/sprint3-smoke.mjs --base-url http://127.0.0.1:8080`，此命令会创建演示行程、订单与清算记录。
-
-第三轮各人真实学习、修改、测试、PR 和互审记录填写在 docs/members/sprint3/字母.md。包内提供的自动验证记录不代替个人实际完成记录。历史第二轮文档按原样保存，本轮使用带 SPRINT3 名称的材料。
+本系统不连接真实交通平台，不签发碳证、不办理现金清算。最终软件交付并不等同于已代替学生完成所有实验报告、个人总结和教师验收。
