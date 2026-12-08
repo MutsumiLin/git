@@ -23,6 +23,8 @@ public class SecurityConfig {
     }
     @Bean SecurityFilterChain securityFilterChain(HttpSecurity http,ObjectMapper json) throws Exception {
         http.authorizeHttpRequests(auth -> auth
+                .dispatcherTypeMatchers(jakarta.servlet.DispatcherType.FORWARD, jakarta.servlet.DispatcherType.ERROR).permitAll()
+                .requestMatchers("/", "/login", "/trips", "/wallet", "/catalog", "/orders", "/statistics", "/workspace", "/help", "/index.html", "/assets/**", "/favicon.svg").permitAll()
                 .requestMatchers("/api/health","/api/auth/csrf","/api/auth/login").permitAll()
                 .requestMatchers("/api/me").authenticated()
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")

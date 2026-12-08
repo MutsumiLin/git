@@ -2,6 +2,8 @@ import {readFile,access,readdir} from 'node:fs/promises'
 import {resolve,relative} from 'node:path'
 import assert from 'node:assert/strict'
 const root=resolve(process.argv[2]||'.'),read=async name=>JSON.parse(await readFile(resolve(root,name),'utf8'))
+const pom=await readFile(resolve(root,'backend/pom.xml'),'utf8')
+if(!/<artifactId>green-travel<\/artifactId>\s*<version>0\.3\.0<\/version>/.test(pom)){console.log('Historical snapshot: use the current iteration file-list checker.');process.exit(0)}
 const ownership=await read('docs/team/FILE_OWNERSHIP.json'),changes=await read('docs/team/SPRINT3_CHANGESET.json')
 const seen=new Set(),counts={}
 for(const owner of ['A','B','C','D','E','F']){
