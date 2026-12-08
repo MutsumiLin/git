@@ -18,6 +18,6 @@
 
 - `preview` 与 `verify` 共用规范化，券码判定一致；搜索接口返回 `PageResult`，非法状态值返回 400，`q` 超长返回 400。
 - 遗留：LIKE 的匹配与排序依赖数据库字符集排序规则（MySQL 与 H2 下大小写敏感度可能不同）；券码搜索为等值匹配，前端传入带空格的券码依赖后端 `strip`（已处理）。
-- 评审：【填评审人姓名】
+- 评审：王子林（GitHub @MutsumiLin）
 
 base: main；compare: feat/sprint4-e-fulfillment。只含本人清单文件。保留旧分支和提交作者。
