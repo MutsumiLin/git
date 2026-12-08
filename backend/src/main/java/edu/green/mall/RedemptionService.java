@@ -24,14 +24,26 @@ public class RedemptionService {
  public Order owned(long user,long id){return rows("WHERE user_id=? AND id=?",user,id).stream().findFirst().orElseThrow(()->BusinessException.notFound("兑换订单不存在"));}
  public PageResult<Order> list(long user,int page,int size){PageResult.validate(page,size);return new PageResult<>(rows("WHERE user_id=? ORDER BY id DESC LIMIT ? OFFSET ?",user,size,(long)page*size),page,size,jdbc.queryForObject("SELECT COUNT(*) FROM redemption_order WHERE user_id=?",Long.class,user));}
  public List<Order> merchantOrders(long merchant){return rows("WHERE merchant_id=? ORDER BY id DESC LIMIT 100",merchant);}
- public Order preview(long merchant,String code){return rows("WHERE merchant_id=? AND verify_code=?",merchant,code).stream().findFirst().orElseThrow(()->BusinessException.notFound("本店未找到此核销码"));}
- public PageResult<Order> search(long merchant,String state,int page,int size){
+ public Order preview(long merchant,String code){return rows("WHERE merchant_id=? AND verify_code=?",merchant,normalizeCode(code)).stream().findFirst().orElseThrow(()->BusinessException.notFound("本店未找到此核销码"));}
+ public PageResult<Order> search(long merchant,String state,int page,int size){return search(merchant,state,"",page,size);}
+ public PageResult<Order> search(long merchant,String state,String query,int page,int size){
   PageResult.validate(page,size);String filter=state==null||state.isBlank()?null:state;
   if(filter!=null&&!Set.of("PENDING","REDEEMED","CANCELLED").contains(filter))throw BusinessException.badRequest("订单状态不正确");
-  String tail="WHERE merchant_id=?"+(filter==null?"":" AND status=?");
-  Object[] args=filter==null?new Object[]{merchant,size,(long)page*size}:new Object[]{merchant,filter,size,(long)page*size};
-  long total=filter==null?jdbc.queryForObject("SELECT COUNT(*) FROM redemption_order WHERE merchant_id=?",Long.class,merchant):jdbc.queryForObject("SELECT COUNT(*) FROM redemption_order WHERE merchant_id=? AND status=?",Long.class,merchant,filter);
-  return new PageResult<>(rows(tail+" ORDER BY id DESC LIMIT ? OFFSET ?",args),page,size,total);
+  String q=query==null?"":query.strip();if(q.length()>64)throw BusinessException.badRequest("搜索内容最多64个字符");
+  String tail="WHERE merchant_id=?";List<Object> args=new ArrayList<>();args.add(merchant);
+  if(filter!=null){tail+=" AND status=?";args.add(filter);}
+  if(!q.isEmpty()){
+   tail+=" AND (product_name LIKE ? ESCAPE '!' OR verify_code=?)";
+   args.add("%"+q.replace("!","!!").replace("%","!%").replace("_","!_")+"%");args.add(q.toLowerCase(Locale.ROOT));
+  }
+  long total=jdbc.queryForObject("SELECT COUNT(*) FROM redemption_order "+tail,Long.class,args.toArray());
+  args.add(size);args.add((long)page*size);
+  return new PageResult<>(rows(tail+" ORDER BY id DESC LIMIT ? OFFSET ?",args.toArray()),page,size,total);
+ }
+ private static String normalizeCode(String code){
+  String value=code==null?"":code.strip().toLowerCase(Locale.ROOT);
+  if(!value.matches("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"))throw BusinessException.badRequest("兑换券码格式不正确，请完整复制36位券码");
+  return value;
  }
  public record Result(boolean duplicate,Order order){}
  @Transactional(rollbackFor=Exception.class,isolation=Isolation.READ_COMMITTED)
@@ -69,7 +81,7 @@ public class RedemptionService {
  }
  @Transactional(rollbackFor=Exception.class)
  public Order verify(long actor,long merchant,String code){
-  var orders=rows("WHERE merchant_id=? AND verify_code=? FOR UPDATE",merchant,code);
+  var orders=rows("WHERE merchant_id=? AND verify_code=? FOR UPDATE",merchant,normalizeCode(code));
   if(orders.isEmpty())throw BusinessException.notFound("本店未找到此核销码");Order o=orders.getFirst();
   if(o.status().equals("REDEEMED"))return o;
   if(!o.status().equals("PENDING"))throw BusinessException.conflict("已取消订单不能核销");
