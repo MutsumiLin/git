@@ -7,6 +7,7 @@ import WalletView from './views/WalletView.vue'
 import CatalogView from './views/CatalogView.vue'
 import OrdersView from './views/OrdersView.vue'
 import StatisticsView from './views/StatisticsView.vue'
+import HelpView from './views/HelpView.vue'
 import WorkspaceView from './views/WorkspaceView.vue'
 
 const router = createRouter({
@@ -19,6 +20,7 @@ const router = createRouter({
     { path: '/wallet', component: WalletView, meta: { role: 'USER' } },
     { path: '/catalog', component: CatalogView, meta: { role: 'USER' } },
     { path: '/orders', component: OrdersView, meta: { role: 'USER' } },
+    { path: '/help', component: HelpView },
     { path: '/workspace', component: WorkspaceView, meta: { workspace: true } },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],

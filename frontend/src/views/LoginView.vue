@@ -26,7 +26,7 @@ async function submit() {
       <h1>每一段绿色行程<br>都有可见的积累。</h1>
       <p>记录公交、地铁与骑行行程，查看模拟减排量，积累属于自己的绿色积分。</p>
       <div class="journey-art" aria-hidden="true"><span>BUS</span><i></i><span>METRO</span><i></i><span>BIKE</span></div>
-      <small>软件工程课程实验 · 第三轮迭代 · 教学模拟数据</small>
+      <small>软件工程课程实验 · 最终版 1.0 · 教学模拟数据</small>
     </section>
     <section class="login-panel">
       <form class="login-form" @submit.prevent="submit">

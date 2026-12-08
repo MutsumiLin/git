@@ -1,0 +1,27 @@
+@startuml
+title 券码核销关键操作活动图（基本路径）
+skinparam defaultFontName Microsoft YaHei
+start
+:strip并转小写;
+if (UUID格式合法?) then (否)
+ :400;
+ stop
+endif
+:按本商户和券码加锁查询;
+if (本店订单存在?) then (否)
+ :404;
+ stop
+endif
+if (已REDEEMED?) then (是)
+ :返回原结果200，不重复审计;
+ stop
+endif
+if (状态为PENDING?) then (否)
+ :409已取消;
+ stop
+endif
+:状态更新为REDEEMED;
+:同事务写一次审计;
+:返回200;
+stop
+@enduml
