@@ -1,0 +1,169 @@
+{
+  "date": "2026-12-06",
+  "executor": "Codex automated validation",
+  "version": "1.0.0",
+  "remoteMainAudited": "35a00d9780a859a755dff05e150b552f1bedcd9e",
+  "checks": {
+    "mysql": {
+      "tests": 106,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "h2": {
+      "tests": 106,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "frontend": {
+      "tests": 11,
+      "build": "PASS"
+    },
+    "browser": {
+      "tests": 11,
+      "cases": [
+        {
+          "name": "市民页面记录行程并显示真实统计",
+          "result": "PASS"
+        },
+        {
+          "name": "市民兑换后取得真实核销码",
+          "result": "PASS"
+        },
+        {
+          "name": "商户先预览后确认核销，重复核销可安全重试",
+          "result": "PASS"
+        },
+        {
+          "name": "清算响应丢失并刷新后复用原编号，不重复建批",
+          "result": "PASS"
+        },
+        {
+          "name": "运营核对明细后确认入账，商户对账与审计显示一致",
+          "result": "PASS"
+        },
+        {
+          "name": "其他商户隔离及市民路由边界",
+          "result": "PASS"
+        },
+        {
+          "name": "390 像素市民和商户统计页面无横向溢出",
+          "result": "PASS"
+        },
+        {
+          "name": "市民当前页CSV下载与帮助可访问",
+          "result": "PASS"
+        },
+        {
+          "name": "商户券码规范化和商品搜索",
+          "result": "PASS"
+        },
+        {
+          "name": "运营全局对账与三角色帮助权限",
+          "result": "PASS"
+        },
+        {
+          "name": "界面无未处理 JavaScript 错误",
+          "result": "PASS"
+        }
+      ]
+    },
+    "upgrade": {
+      "tests": 5,
+      "cases": [
+        {
+          "name": "最终版本与所有页面直接刷新可用",
+          "result": "PASS"
+        },
+        {
+          "name": "静态资源可读且未知API没有变成HTML",
+          "result": "PASS"
+        },
+        {
+          "name": "全局对账一致与角色边界",
+          "result": "PASS"
+        },
+        {
+          "name": "升级或重启保留市民余额、库存和商户账本",
+          "result": "PASS"
+        },
+        {
+          "name": "旧清算请求重放及确认不重复入账",
+          "result": "PASS"
+        }
+      ]
+    },
+    "h2_restart": {
+      "tests": 5,
+      "cases": [
+        {
+          "name": "最终版本与所有页面直接刷新可用",
+          "result": "PASS"
+        },
+        {
+          "name": "静态资源可读且未知API没有变成HTML",
+          "result": "PASS"
+        },
+        {
+          "name": "全局对账一致与角色边界",
+          "result": "PASS"
+        },
+        {
+          "name": "升级或重启保留市民余额、库存和商户账本",
+          "result": "PASS"
+        },
+        {
+          "name": "旧清算请求重放及确认不重复入账",
+          "result": "PASS"
+        }
+      ]
+    },
+    "release": {
+      "frontend_embedded": "PASS",
+      "migration_V1_V7_unchanged": "PASS",
+      "uml_rendered": 4,
+      "docker": "NOT RUN: Docker unavailable"
+    },
+    "individual_builds": [
+      {
+        "member": "A",
+        "result": "PASS",
+        "check": "Java test-compile",
+        "base": "complete Sprint3 plus only member Sprint4 files; not a full CI run"
+      },
+      {
+        "member": "D",
+        "result": "PASS",
+        "check": "Java test-compile",
+        "base": "complete Sprint3 plus only member Sprint4 files; not a full CI run"
+      },
+      {
+        "member": "E",
+        "result": "PASS",
+        "check": "Java test-compile",
+        "base": "complete Sprint3 plus only member Sprint4 files; not a full CI run"
+      },
+      {
+        "member": "B",
+        "result": "PASS",
+        "check": "Vue production build",
+        "base": "complete Sprint3 plus only member Sprint4 files; not a full CI run"
+      },
+      {
+        "member": "C",
+        "result": "PASS",
+        "check": "Vue production build",
+        "base": "complete Sprint3 plus only member Sprint4 files; not a full CI run"
+      }
+    ]
+  },
+  "note": "Not personal student testing records. Local logs: sibling green-travel-sprint4-tooling.",
+  "packagingUpdate": {
+    "date": "2026-12-06",
+    "reason": "Sprint3 all six merged; rebase package manifests and instructions on current main",
+    "codeAndBusinessTestsUnchanged": true,
+    "preservedMemberRecords": true,
+    "notClaimingNewFullTestRun": true
+  }
+}

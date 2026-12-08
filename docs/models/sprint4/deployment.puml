@@ -1,0 +1,27 @@
+@startuml
+title 青行积分最终部署（1.0.0）
+skinparam defaultFontName Microsoft YaHei
+node "用户电脑" {
+ artifact "浏览器\n市民 / 运营 / 商户" as browser
+}
+node "应用主机" {
+ node "Java 21 / Spring Boot\n同一端口 8080" as app {
+  artifact "Vue生产资源\nstatic/index.html 与 assets" as web
+  component "MVC / Security / CSRF" as mvc
+  component "行程、积分、订单、清算、对账" as domain
+  artifact "Flyway V1—V7" as flyway
+ }
+ database "MySQL 8.4\n课程部署" as mysql
+ database "H2文件库\n快捷演示（二选一）" as h2
+}
+browser --> app : 同源HTTP + 会话Cookie
+web --> mvc : /api
+mvc --> domain
+domain --> mysql : JDBC / 事务
+domain ..> h2 : 演示配置
+flyway --> mysql : 迁移与校验
+note bottom of app
+ 本机演示绑定127.0.0.1；前端不直连数据库。
+ Docker配置为可选方案，未实机启动验证。
+end note
+@enduml
