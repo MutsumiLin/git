@@ -1,8 +1,0 @@
-backend/src/main/java/edu/green/points/ReconciliationController.java
-backend/src/main/java/edu/green/points/ReconciliationService.java
-docs/design/FINAL_RECONCILIATION.md
-docs/members/sprint4/D-PR.md
-docs/members/sprint4/D-files.txt
-docs/members/sprint4/D.md
-docs/models/sprint4/images/reconciliation-sequence.png
-docs/models/sprint4/reconciliation-sequence.puml
